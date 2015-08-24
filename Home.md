@@ -1,8 +1,6 @@
 Welcome to the cordova-background-geolocation wiki!
 
-- [Installation](wiki/Installation)
-- [Behaviour](wiki/Behaviour)
-- [Debugging](wiki/Debugging)
+- Debugging
   - [HELP &mdash; It doesn't work](wiki/Help-it-Doesn't-Work!!)
   - [Background Tasks & `#bgGeo.finish(taskId)`](https://github.com/christocracy/cordova-background-geolocation/wiki/Background-Tasks)
 
