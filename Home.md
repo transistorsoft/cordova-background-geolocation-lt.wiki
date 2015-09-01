@@ -2,7 +2,7 @@ Welcome to the cordova-background-geolocation wiki!
 
 - Debugging
   - [HELP &mdash; It doesn't work](wiki/Help-it-Doesn't-Work!!)
-  - [Background Tasks & `#bgGeo.finish(taskId)`](https://github.com/christocracy/cordova-background-geolocation/wiki/Background-Tasks)
+  - [Background Tasks & `#bgGeo.finish(taskId)`](https://github.com/transistorsoft/cordova-background-geolocation-lt/wiki/Background-Tasks)
 
 - [Location Data Schema](Location-Data-Schema)
 - [Geofence Features](wiki/Geofence-Features)
