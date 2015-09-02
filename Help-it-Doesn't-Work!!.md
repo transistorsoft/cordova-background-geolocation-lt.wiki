@@ -15,7 +15,7 @@ Once you get the [SampleApp](https://github.com/transistorsoft/cordova-backgroun
 ```
 // Remove & re-add the plugin
 $ cordova plugin remove com.transistorsoft.cordova.background-geolocation
-$ cordova plugin add git@github.com:christocracy/cordova-background-geolocation.git
+$ cordova plugin add https://github.com/transistorsoft/cordova-background-geolocation-lt.git
 
 // Remove, re-add and re-build your platform
 $ cordova platform remove ios
