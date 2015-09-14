@@ -58,7 +58,8 @@ The location-data schema POSTed to your server takes the following form:
             "level": [Float],
             "is_charging": [Boolean]
         },
-        "timestamp": [ISO-8601 UTC], // eg:  "2015-05-05T04:31:54Z"
+        "timestamp": [ISO-8601 UTC], // eg:  "2015-05-05T04:31:54.123Z"
+        "uuid":      [String]        // <-- Universally unique identifier
         "is_moving": [Boolean]       // <-- The motion-state when location was recorded.
     },
     "device_id": [Device UUID]       // eg:  "39dbac67e2c9d80"
