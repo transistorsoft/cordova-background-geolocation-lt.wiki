@@ -14,7 +14,8 @@ bgGeo.configure(function(location, taskId) {
 ```
 {
     "timestamp":     [Date],     // <-- Javascript Date instance
-    "is_moving":     [Boolean]   // <-- The motion-state when location was recorded.
+    "is_moving":     [Boolean],  // <-- The motion-state when location was recorded.
+    "uuid":          [String],   // <-- Universally unique identifier
     "coords": {
         "latitude":  [Float],
         "longitude": [Float],
@@ -63,3 +64,5 @@ The location-data schema POSTed to your server takes the following form:
     "device_id": [Device UUID]       // eg:  "39dbac67e2c9d80"
 }
 ```
+
+**Note**: `location` is an array for batched requests 
