@@ -41,9 +41,14 @@ Listen to geofence transition events using the method `#onGeofence`.  You may se
     
     bgGeo.onGeofence(function(geofence, taskId) {
         try {
+            var identifier = geofence.identifier;
+            var action     = geofence.action;
+            var location   = geofence.location;
+
             console.log("- A Geofence transition occurred");
-            console.log("  identifier: ", geofence.identifier);
-            console.log("  action: ", geofence.action);
+            console.log("  identifier: ", identifier);
+            console.log("  action: ", action);
+            console.log("  location: ", JSON.stringify(location));
         } catch(e) {
             console.error("An error occurred in my code!", e);
         }
