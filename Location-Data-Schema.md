@@ -50,9 +50,13 @@ The location-data schema POSTed to your server takes the following form:
             "heading":    [Float],
             "altitude":   [Float]
         },
-        "activity": {                // <-- Android Only
+        "activity": {
             "type": [still|on_foot|walking|running|in_vehicle|on_bicycle],
             "confidence": [0-100%]
+        },
+        "geofence": {  // <-- Present only if a geofence was triggered at this location
+            "identifier": [String],
+            "action": [String ENTER|EXIT]            
         },
         "battery": {
             "level": [Float],
