@@ -50,6 +50,9 @@ The location-data schema POSTed to your server takes the following form:
             "heading":    [Float],
             "altitude":   [Float]
         },
+        "extras": {   // <-- optional extras.  @see #getCurrentPosition for details
+            "foo": "bar"
+        },
         "activity": {
             "type": [still|on_foot|walking|running|in_vehicle|on_bicycle],
             "confidence": [0-100%]
