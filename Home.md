@@ -5,4 +5,7 @@ Welcome to the cordova-background-geolocation wiki!
   - [Background Tasks & `#bgGeo.finish(taskId)`](https://github.com/transistorsoft/cordova-background-geolocation-lt/wiki/Background-Tasks)
 
 - [Location Data Schema](Location-Data-Schema)
+
+- [Error Codes](Location-Error-Codes)
+
 - [Geofence Features](wiki/Geofence-Features)
