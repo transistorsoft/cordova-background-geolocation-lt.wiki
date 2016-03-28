@@ -8,7 +8,7 @@ The last days, PGB has tried to include gradle support in its CLI-5 versions, an
 This is what we at Logics Software did to use the master 0.6.1 version of the premium plugin in our apps with PGB - it is far easier than before, and technically better (hopefully):
 
 ### Modify Plugin plugin.xml ###
-- Create a new branch based on master 0.6.1, e.g. `grdl`
+- Create a new branch based on #master, e.g. `grdl`
 - Set your unique plugin id and version (see below)
 - No more modifications required!
 
