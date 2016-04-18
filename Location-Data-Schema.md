@@ -2,7 +2,7 @@
 
 The schema of the Location-object sent to your ```successFn``` takes the same form as the standard Cordova plugin [cordova-plugin-geolocation](https://github.com/apache/cordova-plugin-geolocation).
 
-Android has some added meta-data in the ```activity``` key.  This describes the nature of the last reported activity from Android's [Activity Recognition System](https://developer.android.com/reference/com/google/android/gms/location/DetectedActivity.html), including a probability between 0-100%.
+The plugin attaches **motion activity** meta-data in the `activity` key.  This describes the nature of the last reported activity, including a probability of that activity between 0-100%.
 
 ```
 bgGeo.configure(function(location, taskId) {
