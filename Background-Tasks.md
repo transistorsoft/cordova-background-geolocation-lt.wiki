@@ -10,7 +10,7 @@ The plugin executes a number of `callback` functions in background threads, name
 Each of these callbacks is provided a `taskId` as the last parameter in your `callback`.  For example:
 
 ```
-  bgGeo.configure(function(location, taskId) {
+  bgGeo.onLocation(function(location, taskId) {
       console.log("A location: ", location.coords);
       $.post({
           url: 'http://my-server.com/locations.json',
