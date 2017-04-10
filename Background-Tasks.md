@@ -9,7 +9,7 @@ The plugin executes a number of `callback` functions in background threads, name
 
 Each of these callbacks is provided a `taskId` as the last parameter in your `callback`.  For example:
 
-```
+```javascript
   bgGeo.onLocation(function(location, taskId) {
       console.log("A location: ", location.coords);
       $.post({
@@ -51,7 +51,7 @@ However, if you **fail** to signal completion of a background-task, the OS can k
 
 This crash was generated due to a javascript error in my `onStationary` callback, which prevented execution of `bgGeo.finish(taskId)`.  Observe the following example:
 
-```
+```javascript
   bgGeo.onStationary(function(location, taskId) {
     var coords = locationnnnnn.coords;    // <-- uh-oh, that's a error in my application-code.
     bgGeo.finish(taskId);                 // <-- this line WILL NOT EXECUTE!
@@ -62,7 +62,7 @@ iOS is going to **crash my app** in a couple of minutes and generate a crash-log
 
 However, the Javascript plugin is now [running your callback](https://github.com/christocracy/cordova-background-geolocation/blob/edge/www/BackgroundGeoLocation.js#L289) within a `try/catch` block which can catch __some__ of your javascript errors (ie: those not running in an async XHR request, for example).
 
-```
+```javascript
 _runBackgroundTask: function(taskId, callback) {
         var me = this;
         try {
