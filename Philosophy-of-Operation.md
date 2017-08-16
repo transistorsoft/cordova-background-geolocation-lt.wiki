@@ -1,7 +1,7 @@
 The core philosophy of Background Geolocation is to track a device's location in the most battery-efficient manner possible.  For this reason, motion-detection (detecting when the device is **still** vs **moving**) is central to this philosophy.  Only when the device is detected to be **moving** will the plugin engage location-services.  When the device is sitting **still**, location-services are off.
 
 ## Two States:  Moving & Stationary
-
+ƒ∂
 The plugin has two states:  **moving** & **stationary**.  The plugin *automatically* toggles between these states by monitoring the native **MotionActivity** APIs.  These APIs are capable of detecting when the device is `still`, `on_foot`, `running`, `on_bicycle` and `in_vehicle`.  When the plugin detects the motion-activity of `still`, the plugin will enter the **stationary** state.  When any motion-type activity is detected (eg: `on_foot`), the plugin will enter the **moving** state, turn location-services on and begin recording a location each `distanceFilter` meters.
 
 ### Manually Toggling Between States
@@ -69,7 +69,7 @@ bgGeo.on('heartbeat', function(params) {
 
 When iOS detects a transition out of the "stationary geofence", the plugin will change state from **stationary -> moving**.  The following image shows the device exiting the stationary geofence, where location-services are engaged and aggressive tracking is initiated:
 
-![](https://www.dropbox.com/s/tfto2p8vz0dnyks/Screenshot%202017-01-07%2017.26.52.png?dl=1)
+![](https://dl.dropboxusercontent.com/s/tfto2p8vz0dnyks/Screenshot%202017-01-07%2017.26.52.png?dl=1)
 
 Once in the **moving** state, location-services are **on** and the plugin will begin recording a location each `distanceFilter` meters.  In the **moving** state, iOS has awakened your app in the background and will remain awake for as long as plugin *remains* in the **moving** state.
 
