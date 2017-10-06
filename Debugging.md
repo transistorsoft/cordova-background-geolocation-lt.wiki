@@ -131,13 +131,13 @@ $ adb logcat -s TSLocationManager
 ## iOS
 
 iOS location can be simulated in the iOS Simulator.  In the **Simulator->Debug** menu:
-![](https://dl.dropboxusercontent.com/u/2319755/background-geolocation/images/Wiki/debugging-ios-simulate-location.png)
+![](https://dl.dropboxusercontent.com/s/55j5lobndionlui/debugging-select-mock-location-app.png?dl=1)
 
 ### Testing Geofences in iOS Simulator
 
 If you wish to do geofence testing in the iOS Simulator, The **SampleApp** contains [a handy JSON file](https://github.com/transistorsoft/cordova-background-geolocation-SampleApp/blob/master/www/data/city_drive.json) of the the **City Drive** route which you can use to populate the plugin with geofences.  The [SampleApp](https://github.com/transistorsoft/cordova-background-geolocation-SampleApp) has a debug screen which uses this JSON data to **Clear** & **Load** these geofences:
 
-![](https://dl.dropboxusercontent.com/u/2319755/background-geolocation/images/Wiki/debugging-geofence-test-data.png)
+![](https://dl.dropboxusercontent.com/s/qiizpapbeiwv9xu/debugging-geofence-test-data.png?dl=1)
 
 
 ## Android
