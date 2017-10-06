@@ -1,4 +1,4 @@
-You didn't follow the setup steps *precisely*.
+You failed to follow the setup steps in the README *precisely*.
 
 ## Step 1
 
