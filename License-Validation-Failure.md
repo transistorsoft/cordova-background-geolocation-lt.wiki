@@ -1,4 +1,4 @@
-# License Validation Failure
+You didn't follow the setup steps *precisely*.
 
 ## Step 1
 
