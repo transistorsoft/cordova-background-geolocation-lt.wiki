@@ -16,7 +16,7 @@ Edit your `config.xml`
 
 Remove the plugin with **`--nosave`** switch (**VERY IMPORTANT**)
 ```bash
-$ cordova plugin remove cordova-background-geolocation-lt
+$ cordova plugin remove --nosave cordova-background-geolocation-lt
 ```
 
 ## Step 3
