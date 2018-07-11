@@ -4,7 +4,7 @@ You failed to follow the setup steps in the README *precisely*.
 
 Edit your `config.xml`
 ```diff
-<plugin name="cordova-background-geolocation">
+<plugin name="cordova-background-geolocation-lt">
 +    <variable name="LICENSE" value="YOUR_LICENSE_KEY" />
     .
     .
