@@ -83,7 +83,7 @@ In your **`config.xml`**, add the following **`<resource-file />`** element with
      <!-- Copy BackgroundGeolocationHeadlessTask.java -->
      <resource-file 
          src="src/android/BackgroundGeolocationHeadlessTask.java" 
-         target="src/com/transistorsoft/cordova/bggeo/BackgroundGeolocationHeadlessTask.java" />
+         target="app/src/main/java/com/transistorsoft/cordova/bggeo/BackgroundGeolocationHeadlessTask.java" />
     .
     .
     .
