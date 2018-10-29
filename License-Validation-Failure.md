@@ -28,10 +28,10 @@ $ cordova plugin add cordova-background-geolocation-lt
 
 **Verify** your license has been correctly configured **checking** your `AndroidManifest.xml`:
 ```bash
-// cordova-android >= 7.0.0
+// For cordova-android >= 7.0.0:
 $ cat platforms/android/app/src/main/AndroidManifest.xml
 
-// cordova-android < 7.0.0
+// For cordova-android < 7.0.0:
 $ cat platforms/android/AndroidManifest.xml
 ```
 ```diff
