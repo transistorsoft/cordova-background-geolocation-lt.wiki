@@ -5,6 +5,7 @@ Welcome to the cordova-background-geolocation wiki!
 - ### [License Validation Failure](License-Validation-Failure)
 - ### [Philosophy of Operation](wiki/Philosophy-of-Operation)
 - ### [Android Headless Mode](Android-Headless-Mode)
+- ### [Custom Android Notification Layout](wiki/Android-Custom-Notification-Layout)
 - ### [Geofence Features](wiki/Geofence-Features)
 - ### [Location Data Schema](Location-Data-Schema)
 - ### [Debugging](wiki/Debugging)
