@@ -8,7 +8,7 @@ Open your application in Android Studio.  Select *File->New->XML->Layout XML fil
 
 ![](https://dl.dropbox.com/s/hjjivthl7lsfoq4/android-create-custom-layout-step1.png?dl=1)
 
-Enter any *layout name*.  Your file will be created in the folder `app/res/layouts`:
+Enter any *layout name* (eg: *notification_layout*).  Your file will be created in the folder `app/res/layouts`:
 
 ![](https://dl.dropbox.com/s/wap8mf2g2kqnecx/android-create-custom-layout-step2.png?dl=1)
 
@@ -180,20 +180,40 @@ As a starting-point for your custom layout, copy the following content into your
 ```
 ![](https://dl.dropbox.com/s/k2l0oaqk86axfgu/android-custom-layout-elements.png?dl=1)
 
-### Step 3 &mdash; Using your custom layout:
+### Step 3 &mdash; `config.xml`
+
+Since Cordova platforms are *volatile*, destroyed when you `cordova platform remove android`,  you need to save your *notification_layout.xml* file within your application `/src` folder and configure `config.xml` to copy the file *into* the android app's `res/layouts` folder using a `<resource-file>` block:
+
+- Create a new file in the root of your app **`src/android/notification_layout.xml`** and copy the XML content into it from the steps above.
+- Edit `config.xml`.  Add the following block into the `<platform name="android">` container:
+
+```xml
+<platform name="android">
+    <resource-file
+        src="src/android/notification_layout.xml" 
+        target="app/src/main/res/layout/notification_layout.xml" />
+    .
+    .
+    .
+</platform>
+```
+
+Each time you `cordova build android`, your *notification_layout.xml* file will be copied into the android app's `res/layouts` folder.
+
+### Step 4 &mdash; Using your custom layout:
 
 ```typescript
 BackgroundGeolocation.ready({
   notification: {
     title: 'The title',
     text: 'The text',
-    layout: 'notification_layout',
+    layout: 'notification_layout',  // <-- the name of your file (without .xml)
     actions: [
       'notificationButtonFoo',  // <-- register button click-listeners
       'notificationButtonBar'
     ],
     strings: {
-      'myCustomTextBox1': 'custom TextBox element'
+      'myCustomTextBox': 'custom TextBox element'
     }
   }
 });
