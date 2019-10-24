@@ -1,6 +1,6 @@
 # Logging
 
-The BackgroundGeolocation plugin has a verbose and configurable [Logger](https://transistorsoft.github.io/cordova-background-geolocation-lt/interfaces/_cordova_background_geolocation_lt_.logger.html).
+The BackgroundGeolocation SDK includes a verbose and configurable [Logger API](https://transistorsoft.github.io/cordova-background-geolocation-lt/interfaces/_cordova_background_geolocation_lt_.logger.html).
 
 ```
 <+37.33517518,-122.03255055> +/- 5.00m (speed 2.41 mps / course 184.57) @ 11/14/16, 9:04:59 AM GMT-05:00
