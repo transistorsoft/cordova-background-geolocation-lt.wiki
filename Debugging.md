@@ -1,6 +1,7 @@
 # Logging
 
-The BackgroundGeolocation plugin has a verbose and configurable logging system.
+The BackgroundGeolocation plugin has a verbose and configurable [Logger](https://transistorsoft.github.io/cordova-background-geolocation-lt/interfaces/_cordova_background_geolocation_lt_.logger.html).
+
 ```
 <+37.33517518,-122.03255055> +/- 5.00m (speed 2.41 mps / course 184.57) @ 11/14/16, 9:04:59 AM GMT-05:00
 ╔═══════════════════════════════════════════════════════════
@@ -27,7 +28,7 @@ The BackgroundGeolocation plugin has a verbose and configurable logging system.
 ```
 
 ## `logLevel`
-Use the config [`logLevel`](../tree/master/docs/#param-integer-loglevel-5) to adjust the verbosity of the logging, from `0: NONE` to `5: VERBOSE`.  The default is `LOG_LEVEL_VERBOSE`.  **WARNING:** Do not publish an app with `LOG_LEVEL_VERBOSE`.
+Use the config [`Config.logLevel`](https://transistorsoft.github.io/cordova-background-geolocation-lt/interfaces/_cordova_background_geolocation_lt_.config.html#loglevel) to adjust the verbosity of the logging, from `0: NONE` to `5: VERBOSE`.  The default is `LOG_LEVEL_VERBOSE`.  **WARNING:** Do not publish an app with `LOG_LEVEL_VERBOSE`.
 
 | logLevel | Label |
 |---|---|
@@ -38,25 +39,35 @@ Use the config [`logLevel`](../tree/master/docs/#param-integer-loglevel-5) to ad
 |`4`|`LOG_LEVEL_DEBUG`|
 |`5`|`LOG_LEVEL_VERBOSE`|
 
-```Javascript
-bgGeo.setConfig({logLevel: bgGeo.LOG_LEVEL_VERBOSE, function() {
-    console.log("Changed logLevel success");
+```javascript
+BackgroundGeolocation.ready({
+  logLevel: bgGeo.LOG_LEVEL_VERBOSE,
+  debug: true // <-- enable debug sounds/notifications
 });
 ```
 
 ## `logMaxDays`
-By default, the plugin stores **three days** worth of logs to its database.  You may configure [`logMaxDays`](../tree/master/docs/#param-integer-logmaxdays-3)) to store any number of days you wish.
+By default, the plugin stores **three days** worth of logs to its database.  You may configure [`logMaxDays`](https://transistorsoft.github.io/cordova-background-geolocation-lt/interfaces/_cordova_background_geolocation_lt_.config.html#logmaxdays)) to store any number of days you wish.
 
 
 ## Fetching the logs
-Use the method [`getLog`](../tree/master/docs/#getlogcallbackfn) to retrieve the current contents of the log from the database as a single `String`.  **Warning:** The log can be very large, several megabytes.
+Use the method [`Logger.getLog`](https://transistorsoft.github.io/cordova-background-geolocation-lt/interfaces/_cordova_background_geolocation_lt_.logger.html#getlog) to retrieve the current contents of the log from the database as a single `String`.  **Warning:** The log can be very large, several megabytes.
+
 ```Javascript
-bgGeo.getLog(function(log) {
+BackgroundGeolocation.logger.getLog(function(log) {
   console.log(log);
 });
 ```
 
-You may also use the method [`emailLog`]().  This will fetch the current log and send it using the device's default mail client, appending the log as an email-attachment.
+You may also use the method [`Logger.emailLog`](https://transistorsoft.github.io/cordova-background-geolocation-lt/interfaces/_cordova_background_geolocation_lt_.logger.html#emaillog).  This will fetch the current log and send it using the device's default mail client, appending the log as an email-attachment.
+
+```javascript
+BackgroundGeolocation.logger.emailLog('foo@bar.com').then((success) => {
+  console.log('[emailLog] SUCCESS');
+}).catch((error) => {
+  console.log('[emailLog] ERROR: ', error);
+});
+```
 
 ## iOS
 
@@ -67,10 +78,10 @@ When testing at your work-station, you can observe the plugin logs in XCode:
 
 #### ADB Logcat
 
-When testing the plugin at your work-station, you should always observe the Android logs via [`adb logcat`](https://developer.android.com/studio/command-line/logcat.html).  You can filter the log to receive only messages from the plugin by using the **TAG** `TSLocationManager` (Transistor Location Manager).
+When testing the plugin at your work-station, you should always observe the Android logs via [`adb logcat`](https://developer.android.com/studio/command-line/logcat.html).  You can filter the log to receive only messages from the plugin by using the **TAG** `TSLocationManager:V` (`V` for verbose).  It's also helpful to use `chromium:V` so you can see `console.log` message from your Cordova App.
 
 ```
-$ adb logcat -s TSLocationManager
+$ adb logcat *:S TSLocationManager:V chromium:V
 
 08:52:06.678 TSLocationManager: ╔═════════════════════════════════════════════
 08:52:06.678 TSLocationManager: ║ BackgroundGeolocation Service started
