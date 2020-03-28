@@ -72,7 +72,7 @@ BackgroundGeolocation.logger.emailLog('foo@bar.com').then((success) => {
 ## iOS
 
 When testing at your work-station, you can observe the plugin logs in XCode:
-![](https://dl.dropboxusercontent.com/u/2319755/background-geolocation/images/Wiki/debuggin-xcode-log.png)
+![](https://dl.dropbox.com/s/rg1vinbwrkys369/debuggin-xcode-log.png?dl=1)
 
 ## Android
 
@@ -142,7 +142,7 @@ $ adb logcat *:S TSLocationManager:V chromium:V
 ## iOS
 
 iOS location can be simulated in the iOS Simulator.  In the **Simulator->Debug** menu:
-![](https://dl.dropboxusercontent.com/s/55j5lobndionlui/debugging-select-mock-location-app.png?dl=1)
+![](https://dl.dropbox.com/s/v9wc2l4o7e3snkp/debugging-ios-simulate-location.png?dl=1)
 
 ### Testing Geofences in iOS Simulator
 
