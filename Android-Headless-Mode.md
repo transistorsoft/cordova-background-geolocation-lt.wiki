@@ -9,9 +9,8 @@ If you're willing to get your feet wet with a bit of Android Java programming, B
 Where you execute `BackgroundGeolocation#configure`, add the following options:
 
 ```javascript
-  onDeviceReady() {
-    let bgGeo = (<any>window).BackgroundGeolocation;
-    bgGeo.configure({
+  onDeviceReady() {    
+    BackgroundGeolocation.ready({
       enableHeadless: true,    // <-- enable Headless mode
       stopOnTerminate: false,  // <-- required for Headless JS
       .
