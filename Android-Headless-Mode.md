@@ -5,12 +5,14 @@ So what if you need to handle some business logic in this state?
 If you're willing to get your feet wet with a bit of Android Java programming, BackgroundGeolocation allows you to provide a custom Java class of your own so you can receive events from the plugin while in the headless state.  You can interact with the plugin's Java API in much the same manner you would its Javascript API, in addition to the entire Android API.
 
 - ### Setup
-  - #### [Cordova/Ionic Setup](#cordova--ionic-setup)
+  - #### [Cordova / Ionic Setup](#cordova--ionic-setup)
   - #### [Capacitor Setup](#capacitor-setup-1)
 - ### [Interacting With Background Geolocation Native API](#interacting-with-backgroundgeolocation-native-api)
 - ### [Testing](#testing-1)
 
-# Cordova / Ionic Setup
+# Setup
+
+## Cordova / Ionic Setup
 
 ### Step 1:  **`enableHeadless: true`**.
 
@@ -139,7 +141,7 @@ When you're satisfied with result of your code, don't forget to copy the content
 
 If you've configured a `heartbeatInterval`, you'll start seeing those events coming through.  The default `BackgroundGeolocationHeadlessTask` is posting local-notification so you'll see &amp; hear those.
 
-# Capacitor Setup
+## Capacitor Setup
 
 ### Step 1 `enableHeadless: true`
 
