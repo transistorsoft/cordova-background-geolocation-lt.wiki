@@ -141,7 +141,21 @@ If you've configured a `heartbeatInterval`, you'll start seeing those events com
 
 # Capacitor Setup
 
-### Step 1
+### Step 1 `enableHeadless: true`
+
+In your application code, configure `BackgroundGeolocation.ready` with `enableHeadless: true`:
+
+```typescript
+BackgroundGeolocation.ready({
+  enableHeadless: true,
+  stopOnTerminate: false,
+  .
+  .
+  .
+});
+```
+
+### Step 2
 
 In Android Studio, *right-click* on your application's top-level namespace in `app/java/com.yournamespace`
 - Select *New -> Java file*.
@@ -149,7 +163,7 @@ In Android Studio, *right-click* on your application's top-level namespace in `a
 
 ![](https://dl.dropbox.com/s/godufx97d8bwe3z/capacitor-headless-setup-step1.png?dl=1)
 
-### Step 2
+### Step 3
 
 - Paste the following code.
 - Rename the namespace at the top of the file to match your application's top-level namespace.
@@ -157,7 +171,7 @@ In Android Studio, *right-click* on your application's top-level namespace in `a
 ![](https://dl.dropbox.com/s/pb5i5d547ho9tn1/capacitor-headless-setup-step2.png?dl=1)
 
 ```java
-package com.foo;  // <-- Rename according to your package name
+package com.foo;  // <-- REQUIRED:  Rename according to YOUR package name
 
 import org.greenrobot.eventbus.Subscribe;
 import org.json.JSONObject;
