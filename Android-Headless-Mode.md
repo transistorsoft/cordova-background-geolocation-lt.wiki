@@ -161,7 +161,8 @@ BackgroundGeolocation.ready({
 
 ### Step 2
 
-In Android Studio, *right-click* on your application's top-level namespace in `app/java/com.yournamespace`
+In Android Studio, *right-click* on your application's top-level namespace in __`app/java/com.yournamespace`__, the same folder containing __`MainActivity`__:
+
 - Select *New -> Java file*.
 - Name the file **`BackgroundGeolocationHeadlessTask`**
 
