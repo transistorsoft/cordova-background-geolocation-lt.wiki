@@ -6,7 +6,7 @@ If you're willing to get your feet wet with a bit of Android Java programming, B
 
 -----------------------------------------------------------------------
 
-- ### [Setup](#setup-1)
+- ### Setup
   1. #### [Cordova / Ionic Setup](#cordova--ionic-setup)
   2. #### [Capacitor Setup](#capacitor-setup-1)
 - ### [Interacting With Background Geolocation Native API](#interacting-with-backgroundgeolocation-native-api)
@@ -14,9 +14,7 @@ If you're willing to get your feet wet with a bit of Android Java programming, B
 
 -----------------------------------------------------------------------
 
-# Setup
-
-## Cordova / Ionic Setup
+# Cordova / Ionic Setup
 
 ### Step 1:  **`enableHeadless: true`**.
 
@@ -145,7 +143,7 @@ When you're satisfied with result of your code, don't forget to copy the content
 
 If you've configured a `heartbeatInterval`, you'll start seeing those events coming through.  The default `BackgroundGeolocationHeadlessTask` is posting local-notification so you'll see &amp; hear those.
 
-## Capacitor Setup
+# Capacitor Setup
 
 ### Step 1 `enableHeadless: true`
 
