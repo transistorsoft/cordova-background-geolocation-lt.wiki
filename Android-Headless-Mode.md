@@ -7,8 +7,8 @@ If you're willing to get your feet wet with a bit of Android Java programming, B
 -----------------------------------------------------------------------
 
 - ### [Setup](#setup-1)
-  - #### [Cordova / Ionic Setup](#cordova--ionic-setup)
-  - #### [Capacitor Setup](#capacitor-setup-1)
+  1. #### [Cordova / Ionic Setup](#cordova--ionic-setup)
+  2. #### [Capacitor Setup](#capacitor-setup-1)
 - ### [Interacting With Background Geolocation Native API](#interacting-with-backgroundgeolocation-native-api)
 - ### [Testing](#testing-1)
 
