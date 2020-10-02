@@ -4,13 +4,15 @@ So what if you need to handle some business logic in this state?
 
 If you're willing to get your feet wet with a bit of Android Java programming, BackgroundGeolocation allows you to provide a custom Java class of your own so you can receive events from the plugin while in the headless state.  You can interact with the plugin's Java API in much the same manner you would its Javascript API, in addition to the entire Android API.
 
-# Contents
+-----------------------------------------------------------------------
 
 - ### [Setup](#setup-1)
   - #### [Cordova / Ionic Setup](#cordova--ionic-setup)
   - #### [Capacitor Setup](#capacitor-setup-1)
 - ### [Interacting With Background Geolocation Native API](#interacting-with-backgroundgeolocation-native-api)
 - ### [Testing](#testing-1)
+
+-----------------------------------------------------------------------
 
 # Setup
 
