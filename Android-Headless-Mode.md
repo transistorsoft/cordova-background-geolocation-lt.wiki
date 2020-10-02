@@ -4,6 +4,14 @@ So what if you need to handle some business logic in this state?
 
 If you're willing to get your feet wet with a bit of Android Java programming, BackgroundGeolocation allows you to provide a custom Java class of your own so you can receive events from the plugin while in the headless state.  You can interact with the plugin's Java API in much the same manner you would its Javascript API, in addition to the entire Android API.
 
+- ## Setup
+  - ### [Cordova/Ionic Setup](#Cordova-Ionic-Setup)
+  - ### [Capacitor Setup](#Capacitor-Setup)
+- ## [Interacting With Background Geolocation Native API]()
+- ## [Testing](#Testing)
+
+# Cordova / Ionic Setup
+
 ### Step 1:  **`enableHeadless: true`**.
 
 Where you execute `BackgroundGeolocation#configure`, add the following options:
@@ -27,7 +35,6 @@ Paste the following code into a file named **`BackgroundGeolocationHeadlessTask.
 
 ⚠️  You can save the file *anywhere* in your app but the file **must** be named `BackgroundGeolocationHeadlessTask.java`:
 
-#### Step 2a:  Plugin version `2.13.2+`
 📂 **`src/android/BackgroundGeolocationHeadlessTask.java`**
 ```java
 package com.transistorsoft.cordova.bggeo;
@@ -105,53 +112,6 @@ public class BackgroundGeolocationHeadlessTask  {
 }
 ```
 
-#### Step 2b:  Plugin version `< 2.13.2`
-📂 **`src/android/BackgroundGeolocationHeadlessTask.java`**
-```java
-package com.transistorsoft.cordova.bggeo;
-
-import android.content.Context;
-import org.json.JSONObject;
-
-import com.transistorsoft.locationmanager.adapter.BackgroundGeolocation;
-import com.transistorsoft.locationmanager.logger.TSLog;
-
-/**
- * BackgroundGeolocationHeadlessTask
- * This component allows you to receive events from the BackgroundGeolocation plugin in the native Android environment while your app has been *terminated*,
- * where the plugin is configured for stopOnTerminate: false.  In this context, only the plugin's service is running.  This component will receive all the same
- * events you'd listen to in the Javascript API.
- *
- * You might use this component to:
- * - fetch / post information to your server (eg: request new API key)
- * - execute BackgroundGeolocation API methods (eg: #getCurrentPosition, #setConfig, #addGeofence, #stop, etc -- you can execute ANY method of the Javascript API)
- */
-
-public class BackgroundGeolocationHeadlessTask extends HeadlessTask implements HeadlessTask.Receiver {
-    /**
-     * @param context
-     * @param event [location|motionchange|providerchange|activitychange|http|heartbeat|geofence|schedule|boot|terminate
-     * @param params Same params signtature provived to Javascript events.
-     */
-    @Override
-    public void onReceive(Context context, String event, JSONObject params) {
-        TSLog.logger.debug(TSLog.header("BackgroundGeolocationHeadlessTask: " + event));
-        TSLog.logger.debug(params.toString());
-        
-        // You can get a reference to the BackgroundGeolocation native API like this:
-        BackgroundGeolocation bgGeo = BackgroundGeolocation.getInstance(context);
-
-        // Create custom logic based upon the received event
-        if (event.equals(BackgroundGeolocation.EVENT_HEARTBEAT) || event.equals(BackgroundGeolocation.EVENT_TERMINATE)) {
-            // Post a simple example notification to show we're alive.
-            HeadlessTask.postNotification(context, event, params);
-        }
-        // Be sure to execute #finish when your task is complete.
-        finish();
-    }
-}
-```
-
 ### Step 3:  Copying `BackgroundGeolocationHeadlessTask.java`
 
 In your **`config.xml`**, add the following **`<resource-file />`** element within the **`<platform name="android">`** element:
@@ -176,20 +136,105 @@ Every time you `cordova build android`, this file will be re-copied into the Cor
 
 When you're satisfied with result of your code, don't forget to copy the contents back to where you [created your file](#step-2--backgroundgeolocationheadlesstaskjava) or it will be over-written the next time you run `cordova build android`.
 
-### Step 4:  Run it!
-
-Boot your app, then terminate it.  Observe `$adb logcat -s TSLocationManager`.  The first event you'll see is the **`terminate`** event:
-```
-TSLocationManager: [c.t.c.bggeo.HeadlessJobService onStartJob] 💀  event: terminate
-TSLocationManager: [c.t.c.b.BackgroundGeolocationHeadlessTask onReceive]
-TSLocationManager: ╔═════════════════════════════════════════════
-TSLocationManager: ║ BackgroundGeolocationHeadlessTask: terminate
-TSLocationManager: ╠═════════════════════════════════════════════
-```
 
 If you've configured a `heartbeatInterval`, you'll start seeing those events coming through.  The default `BackgroundGeolocationHeadlessTask` is posting local-notification so you'll see &amp; hear those.
- 
-### Interacting with `BackgroundGeolocation` native API.
+
+# Capacitor Setup
+
+### Step 1
+
+In Android Studio, *right-click* on your application's top-level namespace in `app/java/com.yournamespace`
+- Select *New -> Java file*.
+- Name the file **`BackgroundGeolocationHeadlessTask`**
+
+![](https://dl.dropbox.com/s/godufx97d8bwe3z/capacitor-headless-setup-step1.png?dl=1)
+
+### Step 2
+
+- Paste the following code.
+- Rename the namespace at the top of the file to match your application's top-level namespace.
+
+![](https://dl.dropbox.com/s/pb5i5d547ho9tn1/capacitor-headless-setup-step2.png?dl=1)
+
+```java
+package com.foo;  // <-- Rename according to your package name
+
+import org.greenrobot.eventbus.Subscribe;
+import org.json.JSONObject;
+
+import com.transistorsoft.locationmanager.adapter.BackgroundGeolocation;
+import com.transistorsoft.locationmanager.event.ActivityChangeEvent;
+import com.transistorsoft.locationmanager.event.GeofenceEvent;
+import com.transistorsoft.locationmanager.event.GeofencesChangeEvent;
+import com.transistorsoft.locationmanager.event.ConnectivityChangeEvent;
+import com.transistorsoft.locationmanager.event.HeadlessEvent;
+import com.transistorsoft.locationmanager.event.HeartbeatEvent;
+import com.transistorsoft.locationmanager.event.MotionChangeEvent;
+import com.transistorsoft.locationmanager.event.LocationProviderChangeEvent;
+import com.transistorsoft.locationmanager.http.HttpResponse;
+import com.transistorsoft.locationmanager.location.TSLocation;
+import com.transistorsoft.locationmanager.logger.TSLog;
+
+
+/**
+ * BackgroundGeolocationHeadlessTask
+ * This component allows you to receive events from the BackgroundGeolocation plugin in the native Android environment while your app has been *terminated*,
+ * where the plugin is configured for stopOnTerminate: false.  In this context, only the plugin's service is running.  This component will receive all the same
+ * events you'd listen to in the Javascript API.
+ *
+ * You might use this component to:
+ * - fetch / post information to your server (eg: request new API key)
+ * - execute BackgroundGeolocation API methods (eg: #getCurrentPosition, #setConfig, #addGeofence, #stop, etc -- you can execute ANY method of the Javascript API)
+ */
+
+public class BackgroundGeolocationHeadlessTask  {
+
+    @Subscribe
+    public void onHeadlessTask(HeadlessEvent event) {
+        String name = event.getName();
+        TSLog.logger.debug("\uD83D\uDC80  event (CUSTOM IMPLEMENTATION): " + event.getName());
+        TSLog.logger.debug("- event: " + event.getEvent());
+
+        if (name.equals(BackgroundGeolocation.EVENT_TERMINATE)) {
+            JSONObject state = event.getTerminateEvent();
+        } else if (name.equals(BackgroundGeolocation.EVENT_LOCATION)) {
+            TSLocation location = event.getLocationEvent();
+        } else if (name.equals(BackgroundGeolocation.EVENT_MOTIONCHANGE)) {
+            MotionChangeEvent motionChangeEvent = event.getMotionChangeEvent();
+            TSLocation location = motionChangeEvent.getLocation();
+        } else if (name.equals(BackgroundGeolocation.EVENT_HTTP)) {
+            HttpResponse response = event.getHttpEvent();
+        } else if (name.equals(BackgroundGeolocation.EVENT_PROVIDERCHANGE)) {
+            LocationProviderChangeEvent providerChange = event.getProviderChangeEvent();
+        } else if (name.equals(BackgroundGeolocation.EVENT_PROVIDERCHANGE)) {
+            LocationProviderChangeEvent providerChange = event.getProviderChangeEvent();
+        } else if (name.equals(BackgroundGeolocation.EVENT_ACTIVITYCHANGE)) {
+            ActivityChangeEvent activityChange = event.getActivityChangeEvent();
+        } else if (name.equals(BackgroundGeolocation.EVENT_SCHEDULE)) {
+            JSONObject state = event.getScheduleEvent();
+        } else if (name.equals(BackgroundGeolocation.EVENT_BOOT)) {
+            JSONObject state = event.getBootEvent();
+        } else if (name.equals(BackgroundGeolocation.EVENT_GEOFENCE)) {
+            GeofenceEvent geofenceEvent = event.getGeofenceEvent();
+        } else if (name.equals(BackgroundGeolocation.EVENT_GEOFENCESCHANGE)) {
+            GeofencesChangeEvent geofencesChangeEvent = event.getGeofencesChangeEvent();
+        } else if (name.equals(BackgroundGeolocation.EVENT_HEARTBEAT)) {
+            HeartbeatEvent heartbeatEvent = event.getHeartbeatEvent();
+        } else if (name.equals(BackgroundGeolocation.EVENT_NOTIFICATIONACTION)) {
+            String buttonId = event.getNotificationEvent();
+        } else if (name.equals(BackgroundGeolocation.EVENT_CONNECTIVITYCHANGE)) {
+            ConnectivityChangeEvent connectivityChangeEvent = event.getConnectivityChangeEvent();
+        } else if (name.equals(BackgroundGeolocation.EVENT_ENABLEDCHANGE)) {
+            boolean enabled = event.getEnabledChangeEvent();
+        } else {
+            TSLog.logger.warn(TSLog.warn("Unknown Headless Event: " + name));
+        }
+    }
+}
+```
+
+
+# Interacting with `BackgroundGeolocation` native API.
 
 The first step to interacting with the plugin's native Android API is to get a reference to it:
 ```java
@@ -227,7 +272,7 @@ bgGeo.getCurrentPosition(config, callback);
 
 Yes, it's Java.  The syntax is more chatty but it's really very similar to the Javascript API.
 
-### Testing
+# Testing
 
 In **`$ adb logcat`**, you'll see `HeadlessTask` events prefixed with the "💀" icon (as in *dead / terminated*).  These "💀" events are logged just before being sent to your `HeadlessTask`:
 
@@ -252,5 +297,4 @@ TSLocationManager: ║ BackgroundGeolocationHeadlessTask: activitychange
 TSLocationManager: ╠═════════════════════════════════════════════
 TSLocationManager: [c.t.l.a.BackgroundGeolocation isMainActivityActive] NO
 TSLocationManager: [c.t.c.b.BackgroundGeolocationHeadlessTask onReceive] {"activity":"still","confidence":62}
-
 ```
