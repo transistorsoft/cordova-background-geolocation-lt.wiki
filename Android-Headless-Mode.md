@@ -18,7 +18,7 @@ If you're willing to get your feet wet with a bit of Android Java programming, B
 
 ### Step 1:  **`enableHeadless: true`**.
 
-Where you execute `BackgroundGeolocation#configure`, add the following options:
+Where you execute `BackgroundGeolocation#ready`, add the following options:
 
 ```javascript
   onDeviceReady() {    
