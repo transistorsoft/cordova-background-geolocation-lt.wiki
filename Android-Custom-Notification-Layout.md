@@ -32,7 +32,7 @@ When BackgroundGeolocation renders your custom notification layout, it will be q
 | Layout element `android:id`   | Data-source                             |
 |-------------------------------|-----------------------------------------|
 | `applicationName`             | *Application name* from `AndroidManifest` |
-| `notificationTitle`           | `app.notification.title` (defaults to the application name) |
+| `notificationTitle`           | `app.notification.title` (defaults to `"Background Geolocation"`; set `title: ''` to show the application name instead) |
 | `notificationText`            | `app.notification.text`                 |
 | `notificationSmallIcon`       | `app.notification.smallIcon` (defaults to your app icon) |
 | `notificationLargeIcon`       | `app.notification.largeIcon`            |
@@ -117,7 +117,7 @@ BackgroundGeolocation.onNotificationAction((buttonId) => {
 });
 ```
 
-ℹ️ While your app is terminated, your JavaScript isn't running, so `onNotificationAction` can't fire.  With `app.enableHeadless: true`, a button click is delivered to your Android headless task as a `notificationaction` event instead: see [Android Headless Mode](Android-Headless-Mode).
+ℹ️ While your app is terminated, your JavaScript isn't running, so `onNotificationAction` can't fire.  With `app.stopOnTerminate: false` and `app.enableHeadless: true`, a button click is delivered to your Android headless task as a `notificationaction` event instead: see [Android Headless Mode](Android-Headless-Mode).  (With the default `app.stopOnTerminate: true`, terminating your app stops the plugin and removes its notification.)
 
 #### Sample Layout
 
@@ -262,3 +262,6 @@ With `logger.logLevel` set to at least `2` (warning), the plugin logs to `$ adb 
 | `Could not find custom notification layout '<name>' in app/src/main/res/layout` | `app.notification.layout` doesn't match a layout file name, or the file wasn't copied (Step 3).  The plugin falls back to its default notification. |
 | `Failed to find TextView resource: <name>` | A key in `app.notification.strings` has no element with that `android:id`. |
 | `Failed to find Button resource in notification_layout for notification-action: <name>` | A name in `app.notification.actions` has no element with that `android:id`. |
+| `Failed to find ImageView id: notificationLargeIcon in notification layout` | `app.notification.largeIcon` is set, but your layout has no element with `android:id` `notificationLargeIcon`. |
+| `Failed to decode app.notification.largeIcon (vector/xml requires Drawable): <name>` | No drawable or mipmap resource matches `app.notification.largeIcon`, or it couldn't be loaded. |
+| `Failed to resolve app.notification.smallIcon: <name>` | No drawable or mipmap resource matches `app.notification.smallIcon`. The SDK uses your app icon instead. |
